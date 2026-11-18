@@ -156,6 +156,10 @@ export default function Home() {
       fetch("/api/members"),
       fetch("/api/events"),
     ]);
+    if ([tasksRes, membersRes, eventsRes].some((r) => r.status === 401)) {
+      window.location.href = "/inloggen";
+      return;
+    }
     setTasks(await tasksRes.json());
     setMembers(await membersRes.json());
     setEvents(await eventsRes.json());
